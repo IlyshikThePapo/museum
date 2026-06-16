@@ -1,0 +1,734 @@
+/* Основные переменные */
+:root {
+    --dark-green: #1a3a2b;
+    --gold: #c9a03d;
+    --dark-red: #8b1a1a;
+    --gray-bg: #2c2c2c;
+    --light-bg: #f4f4f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+main {
+    flex: 1 0 auto;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Times New Roman', serif;
+    background-color: var(--light-bg);
+    color: #1a1a1a;
+    padding-top: 76px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Навигация */
+.navbar {
+    background-color: var(--dark-green);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    border-bottom: 2px solid var(--gold);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    color: var(--gold);
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    transition: all 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--gold) !important;
+}
+
+/* Герой-секция */
+.hero-section {
+    background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('/images/SaurMogila.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* Кнопки */
+.btn-gold {
+    background-color: var(--gold);
+    color: #1a1a1a;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-gold:hover {
+    background-color: #b88a2e;
+    transform: translateY(-2px);
+    color: #1a1a1a;
+}
+
+.btn-outline-light {
+    border: 2px solid var(--gold);
+    color: white;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #1a1a1a;
+}
+
+/* Секции */
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 600;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--gold);
+}
+
+/* Карточки статистики */
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card i {
+    color: var(--gold);
+}
+
+/* Карточки категорий */
+.category-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.category-img {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.bg-img-placeholder {
+    background: linear-gradient(135deg, var(--dark-green), #2a5a3a);
+    color: var(--gold);
+}
+
+/* Карточки экспонатов */
+.exhibit-card, .veteran-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.exhibit-card:hover, .veteran-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.exhibit-img-placeholder, .veteran-img-placeholder {
+    height: 200px;
+    background: linear-gradient(135deg, #3a3a3a, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+}
+
+.exhibit-body, .veteran-body {
+    padding: 1.25rem;
+}
+
+.badge-category {
+    background-color: var(--dark-green);
+    color: var(--gold);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+/* Фильтр */
+.filter-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 100px;
+}
+
+/* Темная секция */
+.bg-dark-section {
+    background-color: var(--dark-green);
+    color: white;
+}
+
+/* Подвал */
+.footer {
+    flex-shrink: 0;
+    background: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 30px;
+ margin-top: auto; 
+}
+
+.footer a {
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+/* Модальные окна и формы */
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(201, 160, 61, 0.25);
+}
+
+.bg-gold {
+    background-color: var(--gold);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .hero-section {
+        height: 400px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+}
+
+/* Анимация для счетчиков */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card, .exhibit-card, .veteran-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.img-stub {
+    background: linear-gradient(135deg, #2c5a3a 0%, #1a3a2b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    min-height: 200px;
+}
+/* Дополнительные стили для новых страниц */
+
+/* Детальная страница экспоната */
+.detail-image-placeholder {
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    border-radius: 16px;
+    padding: 80px 20px;
+    text-align: center;
+    color: var(--gold);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.thumbnail-placeholder {
+    background: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    color: var(--gold);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumbnail-placeholder:hover {
+    background: var(--gold);
+    color: #1a1a1a;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-item i {
+    width: 35px;
+    font-size: 1.2rem;
+}
+
+.spec-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.spec-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Комментарии */
+.comment-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment-avatar {
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+.comment-content {
+    flex-grow: 1;
+}
+
+.comment-header {
+    margin-bottom: 5px;
+}
+
+.comment-like, .comment-reply {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.85rem;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.comment-like:hover {
+    color: var(--gold);
+}
+
+/* Формы авторизации */
+.auth-body {
+    background: linear-gradient(135deg, var(--dark-green), #0a1a10);
+    min-height: 100vh;
+}
+
+.auth-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.auth-card .card-header {
+    border-bottom: none;
+}
+
+/* Карточки новостей */
+.news-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.news-img-placeholder {
+    height: 180px;
+    background: linear-gradient(135deg, var(--dark-green), #2a5a3a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+}
+
+.news-body {
+    padding: 1.25rem;
+}
+
+.read-more {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Личный кабинет */
+.profile-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.profile-sidebar .nav-link {
+    color: #333;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.profile-sidebar .nav-link:hover,
+.profile-sidebar .nav-link.active {
+    background: var(--gold);
+    color: #1a1a1a;
+}
+
+.profile-content {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.stat-box {
+    text-align: center;
+    padding: 1rem;
+    background: var(--light-bg);
+    border-radius: 12px;
+}
+
+.stat-box i {
+    color: var(--gold);
+}
+
+.recent-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Награды */
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.award-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.award-item i {
+    font-size: 1.5rem;
+}
+
+/* Кнопки действий */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+/* Страница 404 */
+.error-404 {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.error-404 i {
+    font-size: 6rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.error-404 h1 {
+    font-size: 8rem;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* Мини-карточки */
+.exhibit-card.mini {
+    margin-bottom: 0;
+}
+
+.exhibit-img-placeholder.small {
+    height: 120px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+    }
+}
+/* Стили для пагинации (убираем огромные стрелки) */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination .page-item {
+    margin: 0;
+}
+
+.pagination .page-link {
+    background: #1a3a2b !important;
+    border: 1px solid #c9a03d !important;
+    color: #f4e4c1 !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    min-width: 36px;
+    text-align: center;
+    transition: all 0.3s ease !important;
+}
+
+.pagination .page-link:hover {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+    transform: translateY(-2px);
+}
+
+.pagination .active .page-link {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+    font-weight: bold;
+}
+
+.pagination .disabled .page-link {
+    background: #2c2c2c !important;
+    border-color: #555 !important;
+    color: #888 !important;
+    opacity: 0.6;
+}
+
+/* Стрелки "Предыдущая" и "Следующая" — уменьшаем и делаем аккуратными */
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+}
+/* Пагинация в админ-панели */
+.admin-table .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-table .pagination .page-item {
+    margin: 0;
+}
+
+.admin-table .pagination .page-link {
+    background: #1a3a2b !important;
+    border: 1px solid #c9a03d !important;
+    color: #f4e4c1 !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+    min-width: 32px;
+    text-align: center;
+    transition: all 0.2s ease !important;
+}
+
+.admin-table .pagination .page-link:hover {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+}
+
+.admin-table .pagination .active .page-link {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+    font-weight: bold;
+}
+
+.admin-table .pagination .disabled .page-link {
+    background: #2c2c2c !important;
+    border-color: #555 !important;
+    color: #888 !important;
+    opacity: 0.6;
+}
+
+/* Уменьшаем стрелки "Назад" и "Вперёд" */
+.admin-table .pagination .page-item:first-child .page-link,
+.admin-table .pagination .page-item:last-child .page-link {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+}
+/* ===== АДМИН-ПАНЕЛЬ — УМЕНЬШЕННАЯ ПАГИНАЦИЯ ===== */
+.admin-table .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-table .pagination .page-item {
+    margin: 0;
+}
+
+.admin-table .pagination .page-link {
+    background: #1a3a2b !important;
+    border: 1px solid #c9a03d !important;
+    color: #f4e4c1 !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    min-width: 28px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease !important;
+}
+
+.admin-table .pagination .page-link:hover {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+}
+
+.admin-table .pagination .active .page-link {
+    background: #c9a03d !important;
+    border-color: #c9a03d !important;
+    color: #1a3a2b !important;
+    font-weight: bold;
+}
+
+.admin-table .pagination .disabled .page-link {
+    background: #2c2c2c !important;
+    border-color: #555 !important;
+    color: #888 !important;
+    opacity: 0.6;
+}
+
+/* Уменьшаем стрелки "Назад" и "Вперёд" */
+.admin-table .pagination .page-item:first-child .page-link,
+.admin-table .pagination .page-item:last-child .page-link {
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+}
+
+/* Убираем огромные иконки стрелок, если они через svg */
+.admin-table .pagination .page-link svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+.exhibit-img-placeholder {
+    height: 180px;
+    overflow: hidden;
+    background: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
